@@ -1,0 +1,51 @@
+TransactionID,Description,Vendor,Amount,Department,Date
+c29e232f-03bf-4232-a52a-0492aef61310,Services provided by Dentsu for project Security audit,Dentsu,13811.25,Admin,2024-05-23
+91d4ceaa-8243-400f-a944-582004362f75,Printful supply of keyboard for HR,Printful,13768.91,HR,2024-05-23
+0a891217-b371-43ad-a5b7-6dc0d275a085,Purchase of server from Canon for IT,Canon,4791.99,IT,2024-05-05
+a7185319-bbc3-498f-90a1-0ba1a939e717,American Water supply of air ticket for Marketing,American Water,11643.42,Marketing,2020-12-03
+fc730606-3043-444c-9c9c-e2f5b4aede12,Purchase of printer from Verizon for Admin,Verizon,3773.89,Admin,2021-12-20
+fd894e98-68a8-4ba6-b3cd-fee89ccb548e,Google Ads supply of training seat for Admin,Google Ads,3319.68,Admin,2025-05-08
+ceec4568-d0f6-48d7-91db-ffd62e4b3f62,Purchase of consulting day from Steelcase for Finance,Steelcase,12396.06,Finance,2024-03-25
+083a7fed-79f5-42ae-8fbb-5f0a80cfa62e,Services provided by UPS for project Digital strategy,UPS,9445.76,IT,2025-06-07
+27abc315-7b95-4954-b826-e9091817231a,IKEA supply of backup service for Finance,IKEA,12793.79,Finance,2023-10-22
+09cd6055-b0ef-4515-836d-f1c2dfe9f8c2,Infosys supply of server for IT,Infosys,2786.52,IT,2025-05-30
+8a2eec2a-3081-4611-b403-0cad48588fe5,Bain advisory services for finance transformation,Bain,1846.78,Finance,2020-01-13
+6f1be744-b17b-4db3-8d33-df704110fd4a,Asus desk purchased for Operations department,Asus,7648.42,Operations,2021-12-16
+305be024-8dab-4b74-a71a-a75d302fb274,Purchase of laptop from Roche for IT,Roche,3625.71,IT,2021-05-18
+643ac9db-aac5-449f-ba47-a584c1746d0c,Sodexo supply of server for Admin,Sodexo,11170.08,Admin,2021-06-10
+62fb8de7-8a4f-4611-9fad-ef3e1457e7ea,Purchase of air ticket from CEVA Logistics for Finance,CEVA Logistics,7607.64,Finance,2021-07-21
+d2bb22ef-67c0-4626-84bc-6088b59b531e,Services provided by Skanska for project Migration project,Skanska,6565.07,Admin,2020-09-23
+c00b31b3-fa71-4473-b0eb-f8a024686443,Purchase of hotel night from LinkedIn Ads for Admin,LinkedIn Ads,9549.38,Admin,2024-01-05
+1f983faa-2799-4e0d-b05d-18b6454ad569,Sodexo supply of air ticket for HR,Sodexo,11909.47,HR,2023-03-13
+a443d144-463f-4bc4-a2d7-2658d8f1a7e5,Google Ads supply of hotel night for Admin,Google Ads,6664.53,Admin,2023-12-03
+9625b59e-3328-410d-bf4c-869f71ba3f45,Deloitte supply of ink cartridge for HR,Deloitte,13057.62,HR,2024-11-02
+af2ba5a6-0344-45dc-a508-9ba90545ca82,Deloitte advisory services for finance transformation,Deloitte,4932.3,HR,2024-10-22
+60f5b1e5-08fc-4c3d-ac5c-433400b6889c,Services provided by HNI Corp for project Migration project,HNI Corp,8466.8,IT,2020-08-08
+c84453b0-3c9e-4d76-b8de-a34194730a90,Services provided by RR Donnelley for project Data platform,RR Donnelley,3538.71,Marketing,2022-04-12
+9b58b523-8260-4724-a8e8-82ccc8968a66,Jacobs supply of hotel night for Operations,Jacobs,10832.4,Operations,2025-07-19
+25ce051b-6fc4-4755-a3db-9f0246cf63c6,Staples supply of desk for Finance,Staples,12118.24,Finance,2022-09-13
+bd1e2944-64ef-4be5-b2b9-74f247b52547,Fortis supply of monitor for Admin,Fortis,13358.73,Admin,2023-02-20
+3140d171-8c98-4dad-b6e7-2ae29297f40e,Brother supply of ink cartridge for Finance,Brother,2715.96,Finance,2021-05-26
+4189d568-7ff7-47c5-be22-f7c24634f628,Custom Ink supply of printer for Admin,Custom Ink,5422.92,Admin,2024-06-15
+ef4e68a7-8bb4-4f6d-ba02-3b476b013717,Services provided by Arista for project Data platform,Arista,9756.22,Finance,2020-01-12
+ace284e9-aaa5-40b0-a424-04fc943c2448,Purchase of docking station from Thames Water for Marketing,Thames Water,1914.34,Marketing,2022-05-25
+ed7e2dc6-f4c6-49e6-905a-4cb1c3fe5433,Purchase of office chair from Enterprise for Operations,Enterprise,11579.06,Operations,2022-08-27
+6ea39841-d240-4167-ab26-f6d1c8610167,Services provided by Staedtler for project Migration project,Staedtler,2291.88,Legal,2022-04-20
+6b945385-aa3e-477f-b311-49046fed1f25,Cloud service subscription with Microsoft Azure for project Security audit,Microsoft Azure,14218.49,Legal,2020-04-12
+203c3fe1-539c-4f02-90c5-726b8bdaa0de,Purchase of docking station from Blue Dart for Operations,Blue Dart,10898.38,Operations,2022-11-27
+b3b1e591-6e53-4ee5-8692-293f9760e89e,PG&E supply of office chair for Finance,PG&E,13486.44,Finance,2024-02-22
+d04e3259-75c9-4fa3-bc67-600446003cd3,LIC supply of keyboard for HR,LIC,8763.59,HR,2020-12-15
+1c5d4056-ad1e-43ed-8edb-6cb70387d7b1,Purchase of training seat from Turner Construction for Operations,Turner Construction,9526.02,Operations,2022-12-01
+1dab1e87-7d47-4eba-9d2b-716f241d3051,Microsoft Azure compute credits for Admin,Microsoft Azure,10597.77,Admin,2023-06-05
+b7abb923-190c-4b5d-9ac9-3e470319af93,Hotel accommodation (business) at Taj Hotels,Taj Hotels,12434.39,HR,2023-10-14
+9d0b2d99-b8cb-4469-af27-710e01ae68b0,Veolia supply of router for Admin,Veolia,10793.77,Admin,2021-06-02
+a8112d11-cf76-49d8-8fcf-c49f25d90ef6,Hilton supply of training seat for Operations,Hilton,6120.33,Operations,2024-01-07
+f22a9d19-8cbd-4190-a867-75dd75c22020,Purchase of office chair from AT&T for HR,AT&T,13852.82,HR,2024-08-31
+c247f9ab-2b20-4cc6-a89e-aea2697da234,Purchase of consulting day from Johnson & Johnson for Operations,Johnson & Johnson,14903.63,Operations,2024-05-07
+9b1c0a03-cfb8-468e-8160-162863967883,Purchase of monitor from Printful for IT,Printful,13637.76,IT,2020-07-08
+2c63b872-b94b-47b8-aa1e-204f2d4b0e05,Services provided by FedEx Office for project Security audit,FedEx Office,4431.52,Legal,2025-06-09
+9823c049-3639-4a63-bd36-3b784100ef86,Services provided by GE Healthcare for project Security audit,GE Healthcare,10790.2,Marketing,2022-07-18
+0afd5c64-75f1-468f-9997-6fdc28d99c8d,Services provided by Linklaters for project Data platform,Linklaters,4172.84,Legal,2023-02-28
+f00313d3-1676-48ad-a068-370b35e267b3,Purchase of server from Prologis for IT,Prologis,5923.67,IT,2021-09-22
+f4753896-5e94-460c-b034-10bb5d3491c4,Eventbrite supply of hotel night for IT,Eventbrite,9350.67,IT,2024-08-07
+1c7f1205-8028-49d4-9c93-9c29715d04b6,Services provided by Suez for project Security audit,Suez,14750.38,Operations,2023-03-11

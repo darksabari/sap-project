@@ -10,23 +10,36 @@ from transformers import (
 import torch
 from sklearn.metrics import accuracy_score, precision_recall_fscore_support
 from backend.ml.preprocessing import SpendPreprocessor
-
 from backend.ml.dataset import SpendDataset
-
 
 BASE_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 PROCESSED = os.path.join(BASE_DIR, "data", "processed")
 MODEL_DIR = os.path.join(BASE_DIR, "models", "distilbert")
 
+
+def get_device():
+    if torch.cuda.is_available():
+        print("Using CUDA GPU")
+        return "cuda"
+    elif hasattr(torch.backends, "mps") and torch.backends.mps.is_available():
+        print("Using Apple MPS GPU")
+        return "mps"
+    else:
+        print("Using CPU")
+        return "cpu"
+
+
 def compute_metrics(eval_pred):
     logits, labels = eval_pred
     preds = np.argmax(logits, axis=-1)
-    labels = labels
     precision, recall, f1, _ = precision_recall_fscore_support(labels, preds, average="weighted", zero_division=0)
     acc = accuracy_score(labels, preds)
     return {"accuracy": acc, "precision": precision, "recall": recall, "f1": f1}
 
+
 def train_model(train_csv=None, val_csv=None, output_dir=MODEL_DIR, epochs=3, batch_size=16):
+    device = get_device()
+
     if train_csv is None:
         train_csv = os.path.join(PROCESSED, "train_clean.csv")
     if val_csv is None:
@@ -38,10 +51,8 @@ def train_model(train_csv=None, val_csv=None, output_dir=MODEL_DIR, epochs=3, ba
 
     train_df = pre.fit_transform_for_training(train_df)
     val_df = pre.transform_for_inference(val_df)
-    # Filter validation rows that have labels
     val_df = val_df[val_df["label"] >= 0].reset_index(drop=True)
 
-    # Save preprocessed small copies (optional)
     os.makedirs(output_dir, exist_ok=True)
     train_p = os.path.join(PROCESSED, "train_clean_preprocessed.csv")
     val_p = os.path.join(PROCESSED, "val_clean_preprocessed.csv")
@@ -49,8 +60,11 @@ def train_model(train_csv=None, val_csv=None, output_dir=MODEL_DIR, epochs=3, ba
     val_df.to_csv(val_p, index=False)
 
     tokenizer = DistilBertTokenizerFast.from_pretrained("distilbert-base-uncased")
-    model = DistilBertForSequenceClassification.from_pretrained("distilbert-base-uncased",
-                                                                num_labels=len(pre.label_encoder.classes_))
+    model = DistilBertForSequenceClassification.from_pretrained(
+        "distilbert-base-uncased",
+        num_labels=len(pre.label_encoder.classes_)
+    )
+    model.to(device)  # move model to detected device
 
     train_dataset = SpendDataset(train_df, tokenizer, max_len=128, is_inference=False)
     val_dataset = SpendDataset(val_df, tokenizer, max_len=128, is_inference=False)
@@ -82,6 +96,7 @@ def train_model(train_csv=None, val_csv=None, output_dir=MODEL_DIR, epochs=3, ba
     trainer.save_model(output_dir)
     tokenizer.save_pretrained(output_dir)
     print("Saved to", output_dir)
+
 
 if __name__ == "__main__":
     # Tune epochs/batch size to your machine

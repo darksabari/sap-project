@@ -1,38 +1,71 @@
 # backend/ml/train_classifier.py
-import torch
-from torch.utils.data import DataLoader
-from transformers import DistilBertTokenizer, DistilBertForSequenceClassification, Trainer, TrainingArguments
-from dataset import SpendDataset
-from preprocessing import SpendPreprocessor
+import os
 import pandas as pd
+import numpy as np
+from transformers import (
+    DistilBertTokenizerFast,
+    DistilBertForSequenceClassification,
+    Trainer, TrainingArguments
+)
+import torch
+from sklearn.metrics import accuracy_score, precision_recall_fscore_support
+from backend.ml.preprocessing import SpendPreprocessor
 
-def train_model(train_path, val_path, model_out="models/distilbert"):
-    # Load data
-    train_df = pd.read_csv(train_path)
-    val_df = pd.read_csv(val_path)
+from backend.ml.dataset import SpendDataset
 
-    # Preprocess
-    preprocessor = SpendPreprocessor()
-    train_df = preprocessor.fit_transform(train_df)
-    val_df = preprocessor.transform(val_df)
 
-    tokenizer = DistilBertTokenizer.from_pretrained("distilbert-base-uncased")
+BASE_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
+PROCESSED = os.path.join(BASE_DIR, "data", "processed")
+MODEL_DIR = os.path.join(BASE_DIR, "models", "distilbert")
 
-    train_dataset = SpendDataset(train_path, tokenizer, preprocessor.label_encoder)
-    val_dataset = SpendDataset(val_path, tokenizer, preprocessor.label_encoder)
+def compute_metrics(eval_pred):
+    logits, labels = eval_pred
+    preds = np.argmax(logits, axis=-1)
+    labels = labels
+    precision, recall, f1, _ = precision_recall_fscore_support(labels, preds, average="weighted", zero_division=0)
+    acc = accuracy_score(labels, preds)
+    return {"accuracy": acc, "precision": precision, "recall": recall, "f1": f1}
 
+def train_model(train_csv=None, val_csv=None, output_dir=MODEL_DIR, epochs=3, batch_size=16):
+    if train_csv is None:
+        train_csv = os.path.join(PROCESSED, "train_clean.csv")
+    if val_csv is None:
+        val_csv = os.path.join(PROCESSED, "val_clean.csv")
+
+    pre = SpendPreprocessor()
+    train_df = pd.read_csv(train_csv)
+    val_df = pd.read_csv(val_csv)
+
+    train_df = pre.fit_transform_for_training(train_df)
+    val_df = pre.transform_for_inference(val_df)
+    # Filter validation rows that have labels
+    val_df = val_df[val_df["label"] >= 0].reset_index(drop=True)
+
+    # Save preprocessed small copies (optional)
+    os.makedirs(output_dir, exist_ok=True)
+    train_p = os.path.join(PROCESSED, "train_clean_preprocessed.csv")
+    val_p = os.path.join(PROCESSED, "val_clean_preprocessed.csv")
+    train_df.to_csv(train_p, index=False)
+    val_df.to_csv(val_p, index=False)
+
+    tokenizer = DistilBertTokenizerFast.from_pretrained("distilbert-base-uncased")
     model = DistilBertForSequenceClassification.from_pretrained("distilbert-base-uncased",
-                                                                num_labels=len(preprocessor.label_encoder.classes_))
+                                                                num_labels=len(pre.label_encoder.classes_))
+
+    train_dataset = SpendDataset(train_df, tokenizer, max_len=128, is_inference=False)
+    val_dataset = SpendDataset(val_df, tokenizer, max_len=128, is_inference=False)
 
     training_args = TrainingArguments(
-        output_dir="./results",
+        output_dir=output_dir,
+        num_train_epochs=epochs,
+        per_device_train_batch_size=batch_size,
+        per_device_eval_batch_size=batch_size,
         eval_strategy="epoch",
         save_strategy="epoch",
-        learning_rate=5e-5,
-        per_device_train_batch_size=16,
-        per_device_eval_batch_size=16,
-        num_train_epochs=3,
-        weight_decay=0.01,
+        logging_steps=50,
+        load_best_model_at_end=True,
+        metric_for_best_model="f1",
+        greater_is_better=True,
     )
 
     trainer = Trainer(
@@ -40,11 +73,16 @@ def train_model(train_path, val_path, model_out="models/distilbert"):
         args=training_args,
         train_dataset=train_dataset,
         eval_dataset=val_dataset,
+        compute_metrics=compute_metrics
     )
 
+    print("Starting training...")
     trainer.train()
-    model.save_pretrained(model_out)
-    tokenizer.save_pretrained(model_out)
+    print("Training complete. Saving model/tokenizer...")
+    trainer.save_model(output_dir)
+    tokenizer.save_pretrained(output_dir)
+    print("Saved to", output_dir)
 
 if __name__ == "__main__":
-    train_model("data/processed/train_clean.csv", "data/processed/val_clean.csv")
+    # Tune epochs/batch size to your machine
+    train_model(epochs=3, batch_size=16)

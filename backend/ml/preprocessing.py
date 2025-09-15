@@ -1,4 +1,6 @@
 # backend/ml/preprocessing.py
+from typing import Dict, List, Any
+
 import os
 import joblib
 import pandas as pd
@@ -71,3 +73,19 @@ class SpendPreprocessor:
         except Exception:
             # If unseen category, map it manually by refitting - but we don't want that here
             return None
+
+     # --------- NEW: preprocess single record (dict) ----------
+    def preprocess_record(self, record: Dict) -> Dict:
+        """
+        Input: record dict with keys like Vendor, Description, CategoryID (any case)
+        Output: normalized dict with 'Vendor', 'Description', 'CategoryID' keys
+        """
+        out = {}
+        out["Description"] = str(record.get("Description", "") or "")
+        out["Vendor"] = normalize_vendor_name(record.get("Vendor", "") or "")
+        out["CategoryID"] = str(record.get("CategoryID", "") or "")
+        # keep other fields if present (Amount, Department, Date)
+        for k in ("Amount", "Department", "Date", "TransactionID"):
+            if k in record:
+                out[k] = record[k]
+        return out
